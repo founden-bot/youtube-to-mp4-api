@@ -55,6 +55,7 @@ def call(what: str, body: dict) -> dict:
 
 def mp4(url: str, folder: str | Path = ".", quality: str = "1080") -> Path:
     """Saves one video and returns where. The file has its own name until it is whole."""
+    Path(folder).mkdir(parents=True, exist_ok=True)  # before the call: a folder that cannot be made costs nothing
     data = call("download", {"url": url, "quality": quality, "format": "mp4"})
     while data["status"] == "processing":  # a long video: asking again is free
         time.sleep(data["retry_after_seconds"])
