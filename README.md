@@ -23,18 +23,25 @@ quality. A video that does not come costs nothing.
 
 ## Save the files
 
-| | |
-|---|---|
-| [`mp4.py`](examples/mp4.py) | One video, a list of links, a playlist or a channel into a folder. Run it again and it takes only what is new. |
-| [`mp4.mjs`](examples/mp4.mjs), [`mp4.php`](examples/mp4.php), [`mp4.sh`](examples/mp4.sh) | One video, in Node.js, PHP and curl. |
-
-They need nothing but the language, and wait for long videos.
-
 ```bash
+pip install youtube-to-mp4-api
 export SUPRSONIC_API_KEY=omk_...
-python examples/mp4.py "https://www.youtube.com/watch?v=jNQXAC9IVRw"
-python examples/mp4.py links.txt --quality 720 --folder videos
+
+youtube-to-mp4-api "https://www.youtube.com/watch?v=jNQXAC9IVRw"
+youtube-to-mp4-api links.txt --quality 720 --folder videos
+youtube-to-mp4-api "https://www.youtube.com/playlist?list=PLUl4u3cNGP63EdVPNLG3ToM6LaEUuStEY" --first 10
 ```
+
+It takes links, text files with one link a line, playlists and channels, three videos at a time. Run it again and it takes only what is new. The
+same in your own code:
+
+```python
+from youtube_to_mp4_api import mp4
+
+path = mp4("https://www.youtube.com/watch?v=jNQXAC9IVRw", folder="videos", quality="1080")
+```
+
+The package is one file with no dependencies. One video in [Node.js](https://github.com/founden-bot/youtube-to-mp4-api/blob/main/examples/mp4.mjs), [PHP](https://github.com/founden-bot/youtube-to-mp4-api/blob/main/examples/mp4.php) and [curl](https://github.com/founden-bot/youtube-to-mp4-api/blob/main/examples/mp4.sh) needs nothing but the language.
 
 ## Which quality?
 

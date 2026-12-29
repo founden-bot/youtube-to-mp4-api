@@ -1,8 +1,11 @@
-"""YouTube videos as MP4 files in Python, with nothing to install:
+"""YouTube videos as MP4 files, from Python or the command line. This one file needs nothing but Python:
 
-    python mp4.py "https://www.youtube.com/watch?v=jNQXAC9IVRw"
-    python mp4.py links.txt --quality 720 --folder videos
-    python mp4.py "https://www.youtube.com/playlist?list=PLUl4u3cNGP63EdVPNLG3ToM6LaEUuStEY" --first 10
+    youtube-to-mp4-api "https://www.youtube.com/watch?v=jNQXAC9IVRw"
+    youtube-to-mp4-api links.txt --quality 720 --folder videos
+    youtube-to-mp4-api "https://www.youtube.com/playlist?list=PLUl4u3cNGP63EdVPNLG3ToM6LaEUuStEY" --first 10
+
+    from youtube_to_mp4_api import mp4
+    path = mp4("https://www.youtube.com/watch?v=jNQXAC9IVRw", folder="videos", quality="1080")
 
 It takes links, text files with one link a line, playlists and channels (listing one costs 1 credit). Run it again for a list that
 grew: what the folder has already is not asked for twice.
@@ -20,6 +23,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 API = "https://suprsonic.ai/v1/video"
+KEY_PAGE = "https://suprsonic.ai/get-api-key?utm_source=youtube-to-mp4-api&utm_medium=cli"
 
 
 def call(what: str, body: dict) -> dict:
@@ -34,7 +38,8 @@ def call(what: str, body: dict) -> dict:
             return json.load(response)["data"]
     except urllib.error.HTTPError as refused:
         error = (json.load(refused).get("error") or {}) if "json" in refused.headers.get("Content-Type", "") else {}
-        raise RuntimeError(error.get("message") or f"HTTP {refused.code}") from None
+        said = error.get("message") or f"HTTP {refused.code}"
+        raise RuntimeError(f"{said} {error['payment_url']}" if error.get("payment_url") else said) from None
 
 
 def mp4(url: str, folder: str | Path = ".", quality: str = "1080") -> Path:
@@ -60,12 +65,14 @@ def links_of(asked: str, first: int) -> list[str]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="YouTube videos as MP4 files")
+    parser = argparse.ArgumentParser(prog="youtube-to-mp4-api", description="YouTube videos as MP4 files")
     parser.add_argument("what", nargs="+", help="links, files with one link a line, playlists or channels")
     parser.add_argument("--quality", default="1080", choices=["360", "480", "720", "1080", "best"])
     parser.add_argument("--folder", default=".")
     parser.add_argument("--first", type=int, default=50, help="how many videos of a playlist or channel, up to 200")
     options = parser.parse_args()
+    if not os.environ.get("SUPRSONIC_API_KEY"):
+        parser.error(f"set SUPRSONIC_API_KEY. A free key gives 8 videos: {KEY_PAGE}")
 
     folder = Path(options.folder)
     folder.mkdir(parents=True, exist_ok=True)

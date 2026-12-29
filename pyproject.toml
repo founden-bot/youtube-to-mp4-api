@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "youtube-to-mp4-api"
+version = "0.1.0"
+description = "YouTube to MP4 API for Python: a link in, one MP4 with picture and sound out, 360p to 1080p. Lists, playlists and channels too. No FFmpeg, also on servers YouTube blocks."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Suprsonic", email = "support@suprsonic.ai" }]
+keywords = ["youtube-to-mp4", "youtube-to-mp4-api", "youtube-downloader", "youtube-video-download-api", "video-download-api", "batch-download", "mp4"]
+classifiers = [
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Topic :: Multimedia :: Video",
+    "Programming Language :: Python :: 3",
+]
+dependencies = []
+
+[project.scripts]
+youtube-to-mp4-api = "youtube_to_mp4_api:main"
+
+[project.urls]
+Homepage = "https://suprsonic.ai/compare/youtube-to-mp4-api?utm_source=youtube-to-mp4-api&utm_medium=pypi"
+Pricing = "https://suprsonic.ai/plans?utm_source=youtube-to-mp4-api&utm_medium=pypi"
+Source = "https://github.com/founden-bot/youtube-to-mp4-api"
+Issues = "https://github.com/founden-bot/youtube-to-mp4-api/issues"
+
+[tool.hatch.build.targets.wheel]
+only-include = ["youtube_to_mp4_api.py"]
+
+[tool.hatch.build.targets.sdist]
+include = ["youtube_to_mp4_api.py", "README.md", "LICENSE"]
