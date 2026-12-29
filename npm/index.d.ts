@@ -7,7 +7,7 @@ export interface VideoOptions {
   start?: number;
   /** ...to this one, up to 180 seconds. */
   end?: number;
-  /** Default: the SUPRSONIC_API_KEY environment variable. */
+  /** Default: SUPRSONIC_API_KEY, else the key `npx suprsonic login` keeps on this machine. */
   apiKey?: string;
 }
 
@@ -19,6 +19,8 @@ export interface VideoLink {
 }
 
 export declare const KEY_URL: string;
+/** The key in SUPRSONIC_API_KEY, or the one `npx suprsonic login` keeps on this machine. */
+export declare function savedKey(): string;
 /** Saves one video as MP4 and gives its path. */
 export declare function mp4(url: string, options?: VideoOptions & { folder?: string }): Promise<string>;
 /** The MP4 behind a link that works for an hour. */

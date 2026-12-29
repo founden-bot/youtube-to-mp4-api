@@ -26,10 +26,21 @@ API = "https://suprsonic.ai/v1/video"
 KEY_PAGE = "https://suprsonic.ai/get-api-key?utm_source=youtube-to-mp4-api&utm_medium=cli"
 
 
+def key() -> str:
+    """The key in SUPRSONIC_API_KEY, or the one `uvx suprsonic login` keeps on this machine."""
+    if given := os.environ.get("SUPRSONIC_API_KEY", "").strip():
+        return given
+    try:
+        root = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config")
+        return (root / "suprsonic" / "key").read_text(encoding="utf-8").strip()
+    except (OSError, ValueError, RuntimeError):
+        return ""
+
+
 def call(what: str, body: dict) -> dict:
     """One request to the API. A refusal raises with the reason it gives."""
     request = urllib.request.Request(f"{API}/{what}", json.dumps(body).encode(), {
-        "Authorization": f"Bearer {os.environ['SUPRSONIC_API_KEY']}",
+        "Authorization": f"Bearer {key()}",
         "Content-Type": "application/json",
         "User-Agent": "youtube-to-mp4-api/python",
     })
@@ -71,8 +82,8 @@ def main() -> int:
     parser.add_argument("--folder", default=".")
     parser.add_argument("--first", type=int, default=50, help="how many videos of a playlist or channel, up to 200")
     options = parser.parse_args()
-    if not os.environ.get("SUPRSONIC_API_KEY"):
-        parser.error(f"set SUPRSONIC_API_KEY. A free key gives 8 videos: {KEY_PAGE}")
+    if not key():
+        parser.error(f"sign in with `uvx suprsonic login`, or set SUPRSONIC_API_KEY. A free key gives 8 videos: {KEY_PAGE}")
 
     folder = Path(options.folder)
     folder.mkdir(parents=True, exist_ok=True)

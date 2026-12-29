@@ -1,6 +1,7 @@
 /** YouTube videos as MP4 files, with picture and sound. Nothing to install beside Node 18. */
-import { createWriteStream } from "node:fs";
+import { createWriteStream, readFileSync } from "node:fs";
 import { mkdir, rename, rm } from "node:fs/promises";
+import { homedir } from "node:os";
 import { basename, join } from "node:path";
 import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
@@ -9,9 +10,21 @@ const API = "https://suprsonic.ai/v1/video";
 const AGENT = "youtube-to-mp4-api/node";
 export const KEY_URL = "https://suprsonic.ai/get-api-key?utm_source=youtube-to-mp4-api&utm_medium=npm";
 
+/** The key in SUPRSONIC_API_KEY, or the one `npx suprsonic login` keeps on this machine. */
+export function savedKey() {
+  const given = (process.env.SUPRSONIC_API_KEY ?? "").trim();
+  if (given) return given;
+  try {
+    const root = (process.env.XDG_CONFIG_HOME ?? "").trim() || join(homedir(), ".config");
+    return readFileSync(join(root, "suprsonic", "key"), "utf8").trim();
+  } catch {
+    return "";
+  }
+}
+
 /** One request to the API. A refusal throws with the reason it gives, its `code` and its `status`. */
-async function call(what, body, apiKey = process.env.SUPRSONIC_API_KEY) {
-  if (!apiKey) throw new Error(`Set SUPRSONIC_API_KEY. A free key gives 8 videos: ${KEY_URL}`);
+async function call(what, body, apiKey = savedKey()) {
+  if (!apiKey) throw new Error(`Sign in with \`npx suprsonic login\`, or set SUPRSONIC_API_KEY. A free key gives 8 videos: ${KEY_URL}`);
   const response = await fetch(`${API}/${what}`, {
     method: "POST",
     headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json", "User-Agent": AGENT },

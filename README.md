@@ -25,7 +25,7 @@ quality. A video that does not come costs nothing.
 
 ```bash
 pip install youtube-to-mp4-api
-export SUPRSONIC_API_KEY=omk_...
+uvx suprsonic login     # once: opens the sign-in page. Or: export SUPRSONIC_API_KEY=omk_...
 
 youtube-to-mp4-api "https://www.youtube.com/watch?v=jNQXAC9IVRw"
 youtube-to-mp4-api links.txt --quality 720 --folder videos

@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "youtube-to-mp4-api"
-version = "0.1.0"
+version = "0.1.1"
 description = "YouTube to MP4 API for Python: a link in, one MP4 with picture and sound out, 360p to 1080p. Lists, playlists and channels too. No FFmpeg, also on servers YouTube blocks."
 readme = "README.md"
 license = "MIT"

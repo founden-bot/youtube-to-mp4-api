@@ -1,6 +1,6 @@
 {
   "name": "youtube-to-mp4-api",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "YouTube to MP4 from Node.js or the command line: one file with picture and sound, 360p to 1080p or best. No dependencies, no FFmpeg, no proxy. Works from cloud servers.",
   "license": "MIT",
   "type": "module",

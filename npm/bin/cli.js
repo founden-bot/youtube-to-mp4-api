@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 import { existsSync, readFileSync } from "node:fs";
 import { parseArgs } from "node:util";
-import { KEY_URL, mp4, videosOf } from "../index.js";
+import { KEY_URL, mp4, savedKey, videosOf } from "../index.js";
 
 const USAGE = `youtube-to-mp4-api <link, playlist, channel or file with one link a line>...
   --quality  360, 480, 720, 1080 (default) or best
   --folder   where the files go (default: here)
   --first    how many videos of a playlist or channel, up to 200 (default 50)
 
-Needs SUPRSONIC_API_KEY. A free key gives 8 videos: ${KEY_URL}`;
+Sign in with \`npx suprsonic login\`, or set SUPRSONIC_API_KEY. A free key gives 8 videos: ${KEY_URL}`;
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,
@@ -19,7 +19,7 @@ const { values, positionals } = parseArgs({
     help: { type: "boolean", short: "h" },
   },
 });
-if (values.help || !positionals.length || !process.env.SUPRSONIC_API_KEY) {
+if (values.help || !positionals.length || !savedKey()) {
   (values.help ? console.log : console.error)(USAGE);
   process.exit(values.help ? 0 : 2);
 }

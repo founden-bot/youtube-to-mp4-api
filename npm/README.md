@@ -5,7 +5,7 @@ proxy to rent, and it works from a cloud server, where YouTube answers most down
 
 ```bash
 npm install youtube-to-mp4-api
-export SUPRSONIC_API_KEY=omk_...
+npx suprsonic login     # once: opens the sign-in page. Or: export SUPRSONIC_API_KEY=omk_...
 ```
 
 ```js
