@@ -41,13 +41,25 @@ from youtube_to_mp4_api import mp4
 path = mp4("https://www.youtube.com/watch?v=jNQXAC9IVRw", folder="videos", quality="1080")
 ```
 
+In Node.js the same tool is on [npm](https://www.npmjs.com/package/youtube-to-mp4-api):
+
+```bash
+npx youtube-to-mp4-api links.txt --folder videos
+```
+
+```js
+import { mp4 } from "youtube-to-mp4-api";
+
+const path = await mp4("https://www.youtube.com/watch?v=jNQXAC9IVRw", { folder: "videos", quality: "1080" });
+```
+
 In a container, with the files in the folder you are in:
 
 ```bash
 docker run --rm --user "$(id -u)" -e SUPRSONIC_API_KEY -v "$PWD:/videos" suprsonicai/youtube-to-mp4-api "https://www.youtube.com/watch?v=jNQXAC9IVRw"
 ```
 
-The package is one file with no dependencies. One video in [Node.js](https://github.com/founden-bot/youtube-to-mp4-api/blob/main/examples/mp4.mjs), [PHP](https://github.com/founden-bot/youtube-to-mp4-api/blob/main/examples/mp4.php) and [curl](https://github.com/founden-bot/youtube-to-mp4-api/blob/main/examples/mp4.sh) needs nothing but the language.
+Neither package has a dependency. One video in [Node.js](https://github.com/founden-bot/youtube-to-mp4-api/blob/main/examples/mp4.mjs), [PHP](https://github.com/founden-bot/youtube-to-mp4-api/blob/main/examples/mp4.php) and [curl](https://github.com/founden-bot/youtube-to-mp4-api/blob/main/examples/mp4.sh) needs nothing but the language.
 
 ## Which quality?
 

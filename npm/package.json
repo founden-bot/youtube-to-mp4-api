@@ -1,0 +1,52 @@
+{
+  "name": "youtube-to-mp4-api",
+  "version": "0.1.0",
+  "description": "YouTube to MP4 from Node.js or the command line: one file with picture and sound, 360p to 1080p or best. No dependencies, no FFmpeg, no proxy. Works from cloud servers.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    }
+  },
+  "bin": {
+    "youtube-to-mp4-api": "bin/cli.js"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "bin/cli.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "youtube-to-mp4",
+    "youtube-to-mp4-api",
+    "youtube-video-downloader",
+    "youtube-downloader-api",
+    "youtube-1080p",
+    "download-youtube-video",
+    "ytdl",
+    "mp4",
+    "nodejs",
+    "suprsonic"
+  ],
+  "homepage": "https://suprsonic.ai/compare/youtube-to-mp4-api?utm_source=youtube-to-mp4-api&utm_medium=npm",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/founden-bot/youtube-to-mp4-api.git"
+  },
+  "bugs": {
+    "url": "https://github.com/founden-bot/youtube-to-mp4-api/issues"
+  },
+  "author": "Suprsonic <support@suprsonic.ai>"
+}
